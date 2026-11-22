@@ -7,3 +7,15 @@ node_modules/
 VIDEO-SCRIPT.md
 video_build/
 *.mp4
+
+.env*
+
+# video build artifacts (local only)
+_frames/
+video_build2/
+video_build3/
+assets_video/
+engine/gen_video3.py
+voice_sara.ogg
+.vercel-backup/
+.vercel/

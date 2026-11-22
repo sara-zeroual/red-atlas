@@ -5,3 +5,4 @@ node_modules
 PROJECT-PAGE.md
 VIDEO-SCRIPT.md
 .git
+.env.local

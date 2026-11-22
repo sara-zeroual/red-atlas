@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — RED ATLAS, by Sara Zeroual</title>
+<meta name="description" content="RED ATLAS was built by Sara Zeroual (team Red Atlas Morocco, Casablanca) for the NASA Space Apps Challenge 2026. The story, the team, the challenge." />
+<meta name="author" content="Sara Zeroual" />
+<meta name="theme-color" content="#e8492e" />
+<link rel="stylesheet" href="style.css" />
+<style>
+.about { max-width: 780px; margin: 0 auto; padding: 100px 20px 60px; line-height: 1.75; }
+.about h1 { font-size: 2.1rem; margin-bottom: .2em; }
+.about h2 { margin-top: 2.2em; border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: .35em; font-size: 1.25rem; }
+.about a { color: #ff8a6b; }
+.about .card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 18px 20px; margin: 1em 0; }
+.about .big { font-size: 1.15rem; }
+blockquote { border-left: 3px solid #e8492e; margin: 1.2em 0; padding: .4em 0 .4em 1em; color: #ffd9cd; font-style: italic; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">🔴 RED&nbsp;ATLAS</div>
+  <div class="nav-links">
+    <a href="index.html">App</a>
+    <a href="docs.html">Docs</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
+
+<main class="about">
+  <p style="color:#ff8a6b; letter-spacing:.12em; text-transform:uppercase; font-size:.8rem;">NASA Space Apps Challenge 2026 · Casablanca</p>
+  <h1>The story behind RED ATLAS</h1>
+
+  <p class="big">In 2011, a piece of Mars fell out of the sky near Tissint, Morocco — one of the few Martian meteorites ever witnessed falling. Fifteen years later, two students from Casablanca asked a simple question: <em>if Mars already came to Morocco, where exactly should we train to go back?</em></p>
+
+  <blockquote>We built a machine that searches for Mars on Earth — and the machine found Morocco.</blockquote>
+
+  <h2>The team</h2>
+  <div class="card">
+    <strong>Sara Zeroual</strong> — creator &amp; team owner, <em>Red Atlas Morocco</em> (Casablanca local event).<br/>
+    Design, data pipeline, analysis engine, web app, and submission. First hackathon.
+  </div>
+  <p>Team page: <a href="https://www.spaceappschallenge.org/2026/find-a-team/red-atlas-morocco/">Red Atlas Morocco</a></p>
+
+  <h2>The challenge</h2>
+  <p><em>« Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars »</em> — use open Earth, Moon and Mars data from NASA and partner agencies to find and characterize new terrestrial analogs for future bases, and present the findings as a map, visualization or tool. RED ATLAS answers with a reproducible engine (159 NASA POWER data points, k-means discovery), an interactive map anyone can query, and a costed 90-day validation plan for Africa's first analog research station.</p>
+
+  <h2>Why it matters</h2>
+  <p>Analog missions today fly 10,000+ km to Chile, Canada or Iceland. A validated Moroccan site would put world-class Moon/Mars training three hours from Europe — and create high-tech research opportunities for Moroccan and African universities.</p>
+
+  <h2>Links</h2>
+  <div class="card">
+    🌐 Live app: <a href="https://red-atlas-pi.vercel.app/">red-atlas-pi.vercel.app</a><br/>
+    💻 Source code (MIT): <a href="https://github.com/sara-zeroual/red-atlas">github.com/sara-zeroual/red-atlas</a><br/>
+    🎬 30-second demo: <a href="https://youtu.be/3skiBTwUSs0">youtu.be/3skiBTwUSs0</a><br/>
+    🛰 Challenge page: <a href="https://www.spaceappschallenge.org/2026/challenges/permanent-moon-base-locations-and-mars/">NASA Space Apps 2026</a>
+  </div>
+
+  <h2>Transparency</h2>
+  <p>AI tools were used to accelerate development (code drafting, content structuring, data-pipeline scripting, voice-over synthesis) under full human direction and verification, as declared in the submission. Every data value comes from the cited NASA APIs; every number can be re-checked with <code>engine/verify.py</code>.</p>
+</main>
+
+<footer class="footer">RED ATLAS — built by Sara Zeroual · NASA Space Apps Challenge 2026, Casablanca · MIT open source</footer>
+
+</body>
+</html>

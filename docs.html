@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Documentation — RED ATLAS</title>
+<meta name="description" content="Technical documentation for RED ATLAS: the Mars Likeness Index, data pipeline, API endpoints and how to reproduce every number with NASA's open data." />
+<meta name="author" content="Sara Zeroual" />
+<meta name="theme-color" content="#e8492e" />
+<link rel="stylesheet" href="style.css" />
+<style>
+.doc { max-width: 880px; margin: 0 auto; padding: 100px 20px 60px; line-height: 1.7; }
+.doc h1 { font-size: 2rem; margin-bottom: .3em; }
+.doc h2 { margin-top: 2.2em; border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: .35em; font-size: 1.3rem; }
+.doc h3 { margin-top: 1.4em; font-size: 1.05rem; }
+.doc code { background: rgba(255,255,255,.08); padding: .1em .45em; border-radius: 5px; font-size: .92em; }
+.doc pre { background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: .9rem; }
+.doc table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: .92rem; }
+.doc th, .doc td { border: 1px solid rgba(255,255,255,.12); padding: 8px 10px; text-align: left; vertical-align: top; }
+.doc th { background: rgba(232,73,46,.15); }
+.doc a { color: #ff8a6b; }
+.doc .tag { display: inline-block; background: rgba(232,73,46,.18); color: #ffb59f; border-radius: 999px; padding: 2px 12px; font-size: .78rem; margin-right: 6px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">🔴 RED&nbsp;ATLAS</div>
+  <div class="nav-links">
+    <a href="index.html">App</a>
+    <a href="docs.html">Docs</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
+
+<main class="doc">
+  <p><span class="tag">v1.0</span><span class="tag">NASA Space Apps 2026</span><span class="tag">MIT License</span></p>
+  <h1>RED ATLAS Documentation</h1>
+  <p>RED ATLAS is an open analysis engine and web app that identifies Earth locations analogous to the permanent Moon base sites and Mars — and demonstrates, with NASA's own open data, that Morocco belongs on that list. Live app: <a href="https://red-atlas-pi.vercel.app/">red-atlas-pi.vercel.app</a> · Source: <a href="https://github.com/sara-zeroual/red-atlas">github.com/sara-zeroual/red-atlas</a></p>
+
+  <h2>1. The method: Mars Likeness Index (MLI)</h2>
+  <p>Every point is scored on four mission-relevant axes, each normalized to [0, 1] against a physical reference, then averaged with equal weights:</p>
+  <pre>MLI = mean(
+        min(swing / 60, 1),        // diurnal temperature swing vs Gale Crater (~60 °C, MSL REMS)
+        max(1 - rain / 2, 0),      // aridity (annual precipitation, PRECTOTCORR)
+        min(wind / 6, 1),          // aeolian activity (WS10M)
+        min(solar / 22, 1)         // solar load (ALLSKY_SFC_SW_DWN, MJ/m²/day)
+      ) × 100</pre>
+  <p>The <strong>Thermal Stress Index</strong> (TSI) isolates the single most punishing variable for hardware: <code>TSI = swing ÷ 60 × 100</code>. A TSI of 50 means the site reproduces half of Gale Crater's daily thermal shock.</p>
+
+  <h2>2. The engine</h2>
+  <p>The Analog Engine scanned <strong>159 points across Morocco</strong> on a 0.5° grid (land-masked to internationally recognized borders) through the NASA POWER API, computed the MLI per point, then let <strong>k-means clustering (k = 3)</strong> discover the analog zones by itself — no hand-picking. Its top discovery, the <strong>Guelmim–Assa steppe (MLI 79.9)</strong>, was on no pre-selected list, and it independently re-found the field-proven Tafilalet region.</p>
+
+  <h2>3. Data sources</h2>
+  <table>
+    <tr><th>Source</th><th>Used for</th><th>Parameters / products</th></tr>
+    <tr><td><a href="https://power.larc.nasa.gov/">NASA POWER API</a></td><td>All Earth climate data (grid scan, study sites, live user queries)</td><td>T2M, T2M_MAX, T2M_MIN, PRECTOTCORR, WS10M, ALLSKY_SFC_SW_DWN</td></tr>
+    <tr><td><a href="https://pds.nasa.gov/">MSL Curiosity / REMS (via PDS)</a></td><td>Mars reference climate</td><td>Gale Crater diurnal swing ~60 °C</td></tr>
+    <tr><td><a href="https://pds-geosciences.wustl.edu/missions/lro/diviner.htm">LRO Diviner</a></td><td>Lunar reference</td><td>Poles ~60 °C vs equator ~260 °C swings</td></tr>
+    <tr><td><a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></td><td>Satellite imagery of the five candidate sites</td><td>MODIS Terra true color</td></tr>
+    <tr><td><a href="https://www2.jpl.nasa.gov/srtm/">NASA SRTM</a></td><td>Site elevations</td><td>Digital elevation model</td></tr>
+    <tr><td><a href="https://dataspace.copernicus.eu/">ESA Copernicus</a> · <a href="https://www.asc-csa.gc.ca/eng/satellites/radarsat/">CSA RADARSAT</a></td><td>Partner imagery for follow-up validation</td><td>Sentinel-2, SAR</td></tr>
+  </table>
+
+  <h2>4. Web API</h2>
+  <p>The deployed app exposes two serverless endpoints (the LLM key stays server-side):</p>
+  <table>
+    <tr><th>Endpoint</th><th>Method</th><th>Description</th></tr>
+    <tr><td><code>/api/chat</code></td><td>POST</td><td>Analog Guide chatbot — answers questions about the method, sites and data, in EN or FR</td></tr>
+    <tr><td><code>/api/analyze</code></td><td>POST</td><td>AI verdict for any coordinate: what the point could test, plus one honest limitation</td></tr>
+  </table>
+
+  <h2>5. Reproduce every number</h2>
+  <pre>git clone https://github.com/sara-zeroual/red-atlas
+cd red-atlas
+python engine/verify.py   # 9/9 live checks against the NASA POWER API
+python engine/scan.py     # rerun the full 159-point grid scan</pre>
+  <p>Headline results anyone can reproduce: Erg Chebbi swing = <strong>31.0 °C</strong> (Atacama: 31.1 °C) · M'hamid July max = <strong>46.9 °C</strong> (Death Valley: 46.2 °C).</p>
+
+  <h2>6. Honest limits</h2>
+  <p>Morocco cannot replicate lunar/Martian gravity, atmosphere, radiation or polar cold — the app says so explicitly, in numbers, in its Limits section. The analogy covers thermal cycling, aridity, aeolian processes and solar load only.</p>
+
+  <h2>7. Stack</h2>
+  <p>Vanilla JS + Leaflet + Chart.js · Python engine (stdlib + numpy) · Vercel serverless functions (Groq LLM) · PWA offline · bilingual EN/FR · MIT license.</p>
+</main>
+
+<footer class="footer">RED ATLAS — built by <a href="about.html" style="color:#ff8a6b">Sara Zeroual</a> · NASA Space Apps Challenge 2026, Casablanca · MIT open source</footer>
+
+</body>
+</html>
