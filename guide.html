@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>User Guide — RED ATLAS</title>
+<meta name="description" content="How to use RED ATLAS: explore the analog map, analyze any point on Earth, read the proof charts, ask the AI Analog Guide, and install the app." />
+<meta name="author" content="Sara Zeroual" />
+<meta name="theme-color" content="#e8492e" />
+<link rel="stylesheet" href="style.css" />
+<style>
+.doc { max-width: 880px; margin: 0 auto; padding: 100px 20px 60px; line-height: 1.7; }
+.doc h1 { font-size: 2rem; margin-bottom: .3em; }
+.doc h2 { margin-top: 2.2em; border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: .35em; font-size: 1.3rem; }
+.doc h3 { margin-top: 1.4em; font-size: 1.05rem; }
+.doc code { background: rgba(255,255,255,.08); padding: .1em .45em; border-radius: 5px; font-size: .92em; }
+.doc pre { background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: .9rem; }
+.doc table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: .92rem; }
+.doc th, .doc td { border: 1px solid rgba(255,255,255,.12); padding: 8px 10px; text-align: left; vertical-align: top; }
+.doc th { background: rgba(232,73,46,.15); }
+.doc a { color: #ff8a6b; }
+.doc .tag { display: inline-block; background: rgba(232,73,46,.18); color: #ffb59f; border-radius: 999px; padding: 2px 12px; font-size: .78rem; margin-right: 6px; }
+.doc .step { display: flex; gap: 14px; margin: 1em 0; align-items: flex-start; }
+.doc .step-num { flex: 0 0 34px; height: 34px; border-radius: 50%; background: rgba(232,73,46,.25); color: #ffb59f; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.doc kbd { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 5px; padding: 1px 7px; font-size: .85em; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">🔴 RED&nbsp;ATLAS</div>
+  <div class="nav-links">
+    <a href="index.html">App</a>
+    <a href="guide.html">Guide</a>
+    <a href="docs.html">Docs</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
+
+<main class="doc">
+  <p><span class="tag">User guide</span><span class="tag">5 minutes</span><span class="tag">No install needed</span></p>
+  <h1>How to use RED ATLAS</h1>
+  <p>RED ATLAS answers one question: <strong>where on Earth can we train for the Moon and Mars?</strong> Everything runs in your browser — no account, no download. This guide takes you from first click to your own analysis.</p>
+
+  <h2>1. Explore the analog map</h2>
+  <div class="step"><div class="step-num">1</div><div>Open the <a href="index.html#map">Map section</a>. Five markers show the candidate analog sites the engine identified in Morocco, plus the world-famous reference sites (Atacama, Death Valley, Iceland, Haughton).</div></div>
+  <div class="step"><div class="step-num">2</div><div><strong>Click any marker</strong> to open its site file: Mars Likeness Index (MLI), climate numbers from NASA POWER, and why it matters for mission training.</div></div>
+  <div class="step"><div class="step-num">3</div><div>Zoom and pan freely — the basemap is satellite imagery, so you can see the actual terrain (dunes, regolith-like plains, volcanic fields).</div></div>
+
+  <h2>2. Analyze any point on Earth</h2>
+  <p>This is the feature judges and users love most — you are not limited to our five sites.</p>
+  <div class="step"><div class="step-num">1</div><div>Click <strong>« Analyze this point »</strong> (top of the map), then click <em>anywhere</em> on Earth — your hometown, the Sahara, Antarctica.</div></div>
+  <div class="step"><div class="step-num">2</div><div>RED ATLAS fetches <strong>live NASA POWER climatology</strong> for those exact coordinates and computes the MLI in seconds.</div></div>
+  <div class="step"><div class="step-num">3</div><div>An AI verdict tells you what that point could realistically test (thermal cycling? dust? isolation?) — plus <strong>one honest limitation</strong>, because no Earth site is perfect.</div></div>
+  <p>You can also run a <strong>zone analysis</strong> (« Compare zones » button) to see how the candidate regions rank against each other.</p>
+
+  <h2>3. See the sites from space</h2>
+  <p>The <a href="index.html#spaceview">Space view</a> section shows real <strong>NASA Worldview satellite imagery</strong> (MODIS Terra, true color) of each candidate site — the same imagery NASA scientists use. Compare them side by side with lunar and Martian terrain.</p>
+
+  <h2>4. Read the proof</h2>
+  <p>The <a href="index.html#science">Proof section</a> is where the science lives:</p>
+  <table>
+    <tr><th>Chart</th><th>What it shows</th></tr>
+    <tr><td>Thermal swing</td><td>Erg Chebbi (31.0 °C) matches the Atacama (31.1 °C) — the world's most famous Mars analog</td></tr>
+    <tr><td>TSI gauge</td><td>How much of Gale Crater's thermal shock each site reproduces</td></tr>
+    <tr><td>Temperature curves</td><td>Monthly temperatures per site — switch sites with the buttons</td></tr>
+    <tr><td>Radar chart</td><td>The four MLI axes (swing, aridity, wind, solar) compared across sites</td></tr>
+  </table>
+  <p>Every number is reproducible — see the <a href="docs.html">Docs</a> for the exact formula and API calls.</p>
+
+  <h2>5. Ask the Analog Guide (AI)</h2>
+  <div class="step"><div class="step-num">1</div><div>Click the 💬 button (bottom-right corner).</div></div>
+  <div class="step"><div class="step-num">2</div><div>Ask anything, <strong>in English or French</strong>: « Why is Guelmim special? », « C'est quoi le MLI ? », « Could we test suits there? »</div></div>
+  <div class="step"><div class="step-num">3</div><div>The guide answers <em>only</em> from the page's verified NASA data — it won't invent numbers. If it doesn't know, it says so.</div></div>
+
+  <h2>6. Install it like a native app</h2>
+  <p>RED ATLAS is a PWA (Progressive Web App):</p>
+  <table>
+    <tr><th>Device</th><th>How to install</th></tr>
+    <tr><td>Android / Chrome</td><td>Menu ⋮ → <kbd>Add to Home screen</kbd></td></tr>
+    <tr><td>iPhone / Safari</td><td>Share → <kbd>Add to Home Screen</kbd></td></tr>
+    <tr><td>Desktop</td><td>Install icon in the address bar (⊕)</td></tr>
+  </table>
+  <p>Once installed, the core pages work <strong>offline</strong> — handy for a field trip to the dunes. (Live analysis and the AI guide still need a connection, since they call NASA's API.)</p>
+
+  <h2>7. Switch language</h2>
+  <p>Click <kbd>FR</kbd> / <kbd>EN</kbd> in the top navigation. The whole interface — including the AI guide — is bilingual.</p>
+
+  <h2>Troubleshooting</h2>
+  <table>
+    <tr><th>Issue</th><th>Fix</th></tr>
+    <tr><td>Point analysis is slow (~10 s)</td><td>Normal — the app queries the NASA POWER API live. Wait for the result card.</td></tr>
+    <tr><td>AI guide doesn't answer</td><td>Check your connection; if the AI quota is momentarily busy, the guide falls back to built-in answers about the five sites.</td></tr>
+    <tr><td>Map tiles missing</td><td>You may be offline with an uncleared cache — reconnect once and revisit.</td></tr>
+  </table>
+
+  <p style="margin-top:2em">Something unclear? The technical details live in the <a href="docs.html">Docs</a>, and the story behind the project is on the <a href="about.html">About page</a>.</p>
+</main>
+
+<footer class="footer">RED ATLAS — built by <a href="about.html" style="color:#ff8a6b">Sara Zeroual</a> · NASA Space Apps Challenge 2026, Casablanca · MIT open source</footer>
+
+</body>
+</html>
