@@ -193,7 +193,7 @@ const I18N = {
     analyzeHint: "Pick a mode, then use the map: one click for a point, two corners for a full zone report.",
     zoneBtn: "⬚ Zone Analysis",
     zoneTitle: "Zone Analysis Report",
-    footer: "Built with NASA open data · Code: MIT license · NASA Space Apps 2026"
+    footer: "RED ATLAS — built by Sara Zeroual with NASA open data · Code: MIT license · NASA Space Apps 2026 · Casablanca"
   },
   fr: {
     heroKicker: "NASA Space Apps Challenge 2026 — Casablanca",
@@ -258,6 +258,6 @@ const I18N = {
     analyzeHint: "Choisissez un mode, puis utilisez la carte : un clic pour un point, deux coins pour un rapport de zone complet.",
     zoneBtn: "⬚ Analyse de zone",
     zoneTitle: "Rapport d'analyse de zone",
-    footer: "Construit avec les données ouvertes de la NASA · Code : licence MIT · NASA Space Apps 2026"
+    footer: "RED ATLAS — créé par Sara Zeroual avec les données ouvertes de la NASA · Code : licence MIT · NASA Space Apps 2026 · Casablanca"
   }
 };

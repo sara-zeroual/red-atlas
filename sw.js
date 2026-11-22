@@ -2,7 +2,7 @@
 // Stratégie : réseau d'abord pour le code (HTML/JS/CSS/JSON) afin que les mises
 // à jour soient visibles immédiatement ; cache en secours hors-ligne.
 // Images : cache d'abord (elles ne changent jamais).
-const CACHE = "red-atlas-v11";
+const CACHE = "red-atlas-v12";
 const ASSETS = [
   "./", "./index.html", "./style.css", "./atlas.js", "./data.js", "./manifest.json",
   "./img/erg_chebbi.jpg", "./img/tafilalet.jpg", "./img/agoudal.jpg",
